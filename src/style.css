@@ -1,0 +1,20 @@
+@import "tailwindcss";
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1f2329;}
+body{margin:0;}button,a{-webkit-tap-highlight-color:transparent;}button{font:inherit;cursor:pointer;}button:focus-visible,a:focus-visible{outline:2px solid #7762c6;outline-offset:2px;}
+.app-shell{height:100dvh;min-height:320px;}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;flex-shrink:0;padding:8px 16px;border-bottom:1px solid #eeeef2;}
+.page-heading h1{font-size:20px;line-height:32px;font-weight:600;margin:0;color:#1f2329;}
+.sidebar{width:176px;background:#f9f9f9;padding:16px 8px;border-right:1px solid #eeeef2;overflow:auto;}
+.sidebar-note{margin:0 12px 12px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #eeeef2;font-size:12px;line-height:18px;color:#8f959e;}
+.nav-group+.nav-group{margin-top:24px;}
+.nav-group h2{font-size:12px;line-height:20px;color:#8f959e;font-weight:400;margin:0 12px 8px;}
+.nav-icon{width:16px;height:16px;flex-shrink:0;background-color:#646a73;mask-size:contain;mask-repeat:no-repeat;mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;}
+.nav-tab[aria-selected=true] .nav-icon{background-color:#2b2f36;}
+.nav-tab{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;font-size:14px;line-height:24px;color:#1f2329;background:transparent;border:0;margin-bottom:4px;white-space:nowrap;}
+.nav-tab:hover{background:#1f23290a;}.nav-tab[aria-selected=true]{background:#1f23290d;font-weight:500;}
+.open-original{font-size:12px;line-height:20px;font-weight:400;padding:4px 8px;color:#7862bd;text-decoration:none;border-radius:6px;white-space:nowrap;}
+.open-original:hover{background:#1f23290a;color:#6852ac;}.open-original:active{background:#1f23290d;}
+.frames{margin:0;overflow:hidden;background:white;}
+.frame-panel{height:100%;display:flex;flex-direction:column;}.frame-panel[hidden]{display:none;}
+@media(max-width:1023px){.sidebar{width:160px;}.nav-tab{padding:8px;}}
+@media(max-width:599px){.page-heading{gap:8px;padding:8px 12px;}.page-heading h1{font-size:18px;line-height:28px;}.open-original{font-size:12px;padding:4px;}.workspace{flex-direction:column;}.sidebar{width:100%;padding:8px;border-right:0;border-bottom:1px solid #eeeef2;flex-shrink:0;}.sidebar nav{display:flex;gap:16px;}.nav-group{flex:1;min-width:0;}.nav-group+.nav-group{margin-top:0;}.nav-group h2{margin:0 8px 4px;}.nav-tab{min-height:32px;padding:4px 8px;font-size:13px;line-height:24px;margin-bottom:4px;}}
