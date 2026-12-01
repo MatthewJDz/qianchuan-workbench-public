@@ -1,9 +1,14 @@
 @import "tailwindcss";
 :root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1f2329;}
-body{margin:0;}button,a{-webkit-tap-highlight-color:transparent;}button{font:inherit;cursor:pointer;}button:focus-visible,a:focus-visible{outline:2px solid #7762c6;outline-offset:2px;}
+body{margin:0;}button,a,input{-webkit-tap-highlight-color:transparent;}button{font:inherit;cursor:pointer;}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #7762c6;outline-offset:2px;}
 .app-shell{height:100dvh;min-height:320px;}
-.page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;flex-shrink:0;padding:8px 16px;border-bottom:1px solid #eeeef2;}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;flex-shrink:0;padding:8px 16px;border-bottom:1px solid #eeeef2;background:#fff;}
+.heading-title-group{display:flex;align-items:center;gap:10px;min-width:0;}
+.heading-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
 .page-heading h1{font-size:20px;line-height:32px;font-weight:600;margin:0;color:#1f2329;}
+.visitor-badge{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:12px;background:#f0f0f3;font-size:12px;line-height:24px;color:#646a73;}
+.logout-btn{font-size:12px;line-height:20px;padding:4px 10px;color:#646a73;background:transparent;border:1px solid #e0e0e6;border-radius:6px;white-space:nowrap;}
+.logout-btn:hover{background:#1f23290a;color:#1f2329;}
 .sidebar{width:176px;background:#f9f9f9;padding:16px 8px;border-right:1px solid #eeeef2;overflow:auto;}
 .sidebar-note{margin:0 12px 12px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #eeeef2;font-size:12px;line-height:18px;color:#8f959e;}
 .nav-group+.nav-group{margin-top:24px;}
@@ -16,5 +21,20 @@ body{margin:0;}button,a{-webkit-tap-highlight-color:transparent;}button{font:inh
 .open-original:hover{background:#1f23290a;color:#6852ac;}.open-original:active{background:#1f23290d;}
 .frames{margin:0;overflow:hidden;background:white;}
 .frame-panel{height:100%;display:flex;flex-direction:column;}.frame-panel[hidden]{display:none;}
+/* 访客门禁 */
+.gate-shell{display:flex;align-items:center;justify-content:center;min-height:100dvh;background:linear-gradient(135deg,#f5f7fb 0%,#ece8f5 100%);padding:20px;}
+.gate-card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,0.06);padding:40px;max-width:420px;width:100%;}
+.gate-card h1{font-size:24px;font-weight:600;color:#1f2329;margin:0 0 8px;}
+.gate-subtitle{font-size:14px;color:#8f959e;margin:0 0 24px;}
+.gate-form{display:flex;flex-direction:column;gap:12px;}
+.gate-input{width:100%;height:44px;padding:0 14px;border:1px solid #e0e0e6;border-radius:8px;font-size:14px;color:#1f2329;background:#fff;box-sizing:border-box;}
+.gate-input:focus{border-color:#7762c6;outline:none;}
+.gate-btn{height:44px;border:0;border-radius:8px;background:#7762c6;color:#fff;font-size:15px;font-weight:500;cursor:pointer;}
+.gate-btn:hover{background:#6852ac;}.gate-btn:disabled{opacity:0.6;cursor:not-allowed;}
+.gate-error{color:#e53935;font-size:13px;margin:0;}
+.gate-status{font-size:16px;color:#1f2329;margin:0 0 8px;}
+.gate-status.rejected{color:#e53935;}
+.gate-hint{font-size:13px;color:#8f959e;margin:12px 0 0;line-height:20px;}
+.gate-apply-id{font-size:13px;color:#646a73;margin:16px 0 0;font-family:monospace;}
 @media(max-width:1023px){.sidebar{width:160px;}.nav-tab{padding:8px;}}
-@media(max-width:599px){.page-heading{gap:8px;padding:8px 12px;}.page-heading h1{font-size:18px;line-height:28px;}.open-original{font-size:12px;padding:4px;}.workspace{flex-direction:column;}.sidebar{width:100%;padding:8px;border-right:0;border-bottom:1px solid #eeeef2;flex-shrink:0;}.sidebar nav{display:flex;gap:16px;}.nav-group{flex:1;min-width:0;}.nav-group+.nav-group{margin-top:0;}.nav-group h2{margin:0 8px 4px;}.nav-tab{min-height:32px;padding:4px 8px;font-size:13px;line-height:24px;margin-bottom:4px;}}
+@media(max-width:599px){.page-heading{gap:8px;padding:8px 12px;}.page-heading h1{font-size:18px;line-height:28px;}.open-original{font-size:12px;padding:4px;}.workspace{flex-direction:column;}.sidebar{width:100%;padding:8px;border-right:0;border-bottom:1px solid #eeeef2;flex-shrink:0;}.sidebar nav{display:flex;gap:16px;}.nav-group{flex:1;min-width:0;}.nav-group+.nav-group{margin-top:0;}.nav-group h2{margin:0 8px 4px;}.nav-tab{min-height:32px;padding:4px 8px;font-size:13px;line-height:24px;margin-bottom:4px;}.gate-card{padding:28px 20px;}}

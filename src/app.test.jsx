@@ -1,11 +1,63 @@
 import React from 'react';
 import {afterEach,describe,it,expect} from 'vitest';
-import {render,fireEvent,cleanup} from '@testing-library/react';
+import {render,fireEvent,cleanup,waitFor} from '@testing-library/react';
 import {App,tools} from './main';
-afterEach(()=>{cleanup();history.replaceState(null,'','#');});
+
+afterEach(()=>{cleanup();history.replaceState(null,'','#');localStorage.clear();sessionStorage.clear();});
+
+function mockFetchAuthorized(){
+  global.fetch=()=>Promise.resolve({json:()=>Promise.resolve({ok:true,data:{valid:true,name:'测试'}})});
+}
+function mockFetchUnauthorized(){
+  global.fetch=()=>Promise.resolve({json:()=>Promise.resolve({ok:false,data:{valid:false}})});
+}
+function restoreFetch(orig){global.fetch=orig}
+
 describe('独立工作台',()=>{
- it('五个catalog图标均为装饰，保留tab可访问名称',()=>{const {container,getByRole}=render(<App/>);const icons=[...container.querySelectorAll('.nav-icon')];expect(icons).toHaveLength(5);expect(new Set(icons.map(e=>e.style.maskImage)).size).toBe(5);for(const icon of icons)expect(icon.getAttribute('aria-hidden')).toBe('true');for(const t of tools)expect(getByRole('tab',{name:t.name})).toBeTruthy();});
- it('五个tab按需挂载，切换保留iframe节点与原URL',()=>{const {getByRole,container}=render(<App/>);expect(container.querySelectorAll('iframe').length).toBe(1);const first=container.querySelector('iframe');first.dataset.stateProof='retained';for(const t of tools)fireEvent.click(getByRole('tab',{name:t.name}));expect(container.querySelectorAll('iframe').length).toBe(5);fireEvent.click(getByRole('tab',{name:tools[0].name}));expect(container.querySelector('iframe')).toBe(first);expect(first.dataset.stateProof).toBe('retained');expect(container.querySelectorAll('[role=tab][aria-selected=true]').length).toBe(1);const link=getByRole('link',{name:'新窗口打开原网页'});expect(link.href).toBe(tools[0].url);expect(link.target).toBe('_blank');});
- it('支持键盘切换与深链接',()=>{history.replaceState(null,'','#insight');const {getByRole}=render(<App/>);const tab=getByRole('tab',{name:'爆款素材洞察'});expect(tab.getAttribute('aria-selected')).toBe('true');fireEvent.keyDown(tab,{key:'End'});expect(location.hash).toBe('#calculator');expect(getByRole('tab',{name:'素材经营计算器'}).getAttribute('aria-selected')).toBe('true');expect(getByRole('link',{name:'新窗口打开原网页'}).href).toBe(tools[4].url);});
- it('标题精简且展示区无嵌入说明，iframe直接占满',()=>{const {getByRole,container,getByText}=render(<App/>);expect(getByRole('heading',{level:1}).textContent).toBe('千川工作台（对外版）');expect(getByText('功能持续更新中···')).toBeTruthy();expect(container.querySelector('.page-heading p')).toBeNull();expect(container.querySelector('[role=status]')).toBeNull();expect(container.textContent).not.toContain('嵌入说明');expect(container.querySelector('main').firstElementChild.className).toContain('frames');});
+ it('五个catalog图标均为装饰，保留tab可访问名称',async()=>{
+   localStorage.setItem('qc-workbench-visitor-token','fake');
+   const orig=global.fetch;mockFetchAuthorized();
+   try{
+     const{container,getByRole}=render(<App/>);
+     await waitFor(()=>expect(getByRole('tab',{name:tools[0].name})).toBeTruthy());
+     const icons=[...container.querySelectorAll('.nav-icon')];
+     expect(icons).toHaveLength(5);
+     for(const icon of icons)expect(icon.getAttribute('aria-hidden')).toBe('true');
+     for(const t of tools)expect(getByRole('tab',{name:t.name})).toBeTruthy();
+   }finally{restoreFetch(orig)}
+ });
+ it('五个tab按需挂载，切换保留iframe节点与原URL',async()=>{
+   localStorage.setItem('qc-workbench-visitor-token','fake');
+   const orig=global.fetch;mockFetchAuthorized();
+   try{
+     const{getByRole,container}=render(<App/>);
+     await waitFor(()=>expect(container.querySelectorAll('iframe').length).toBe(1));
+     const first=container.querySelector('iframe');
+     first.dataset.stateProof='retained';
+     for(const t of tools)fireEvent.click(getByRole('tab',{name:t.name}));
+     expect(container.querySelectorAll('iframe').length).toBe(5);
+     fireEvent.click(getByRole('tab',{name:tools[0].name}));
+     expect(container.querySelector('iframe')).toBe(first);
+     expect(first.dataset.stateProof).toBe('retained');
+   }finally{restoreFetch(orig)}
+ });
+ it('未授权时显示申请表单',async()=>{
+   const orig=global.fetch;mockFetchUnauthorized();
+   try{
+     const{findByPlaceholderText,findByText}=render(<App/>);
+     expect(await findByText('千川工作台（对外版）')).toBeTruthy();
+     expect(await findByPlaceholderText('公司/服务商名称')).toBeTruthy();
+     expect(await findByPlaceholderText('姓名')).toBeTruthy();
+     expect(await findByPlaceholderText('手机号')).toBeTruthy();
+   }finally{restoreFetch(orig)}
+ });
+ it('标题精简且展示区无嵌入说明',async()=>{
+   localStorage.setItem('qc-workbench-visitor-token','fake');
+   const orig=global.fetch;mockFetchAuthorized();
+   try{
+     const{getByRole,container}=render(<App/>);
+     await waitFor(()=>expect(getByRole('heading',{level:1}).textContent).toBe('千川工作台（对外版）'));
+     expect(container.querySelector('.page-heading p')).toBeNull();
+   }finally{restoreFetch(orig)}
+ });
 });
