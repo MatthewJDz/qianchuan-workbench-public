@@ -46,7 +46,7 @@ describe('独立工作台',()=>{
     expect(await findByPlaceholderText('公司/服务商名称')).toBeTruthy();
     expect(await findByPlaceholderText('姓名')).toBeTruthy();
     expect(await findByPlaceholderText('手机号')).toBeTruthy();
-    expect(await findByText(/14 天内免重复登录/)).toBeTruthy();
+    expect(await findByText(/通过后可访问 14 天/)).toBeTruthy();
   });
 
   it('已批准账号再次提交可直接放行',async()=>{
